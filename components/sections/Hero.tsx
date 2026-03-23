@@ -1,15 +1,27 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
   CheckCircle2,
+  Menu,
   MessageCircle,
   PackageCheck,
   Rocket,
+  X,
 } from "lucide-react";
 
 export default function Hero() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const navItems = [
+    { label: "Servicios", href: "#servicios" },
+    { label: "Soluciones", href: "#proyectos" },
+    { label: "Agentes", href: "#ia" },
+    { label: "Contacto", href: "#contacto" },
+  ];
+
   return (
     <>
       <header className="sticky top-0 z-50 border-b border-white/10 bg-[#07111f]/75 backdrop-blur-xl">
@@ -22,27 +34,60 @@ export default function Hero() {
           </div>
 
           <nav className="hidden items-center gap-8 text-sm text-white/75 md:flex">
-            <a href="#servicios" className="transition hover:text-sky-300">
-              Servicios
-            </a>
-            <a href="#proyectos" className="transition hover:text-sky-300">
-              Soluciones
-            </a>
-            <a href="#ia" className="transition hover:text-sky-300">
-              Agentes
-            </a>
-            <a href="#contacto" className="transition hover:text-sky-300">
-              Contacto
-            </a>
+            {navItems.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                className="transition hover:text-sky-300"
+              >
+                {item.label}
+              </a>
+            ))}
           </nav>
 
-          <a
-            href="#contacto"
-            className="rounded-full border border-sky-400/50 bg-sky-400/15 px-4 py-2 text-sm font-medium text-sky-200 transition hover:bg-sky-400/25"
+          <button
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            className="inline-flex items-center justify-center rounded-xl border border-white/10 bg-white/5 p-2 text-white transition hover:bg-white/10 md:hidden"
+            aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
           >
-            Solicitar cotización
-          </a>
+            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
+
+        <AnimatePresence>
+          {menuOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.2 }}
+              className="border-t border-white/10 bg-[#07111f]/95 px-6 py-4 backdrop-blur-xl md:hidden"
+            >
+              <nav className="flex flex-col gap-3">
+                {navItems.map((item) => (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    onClick={() => setMenuOpen(false)}
+                    className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white/80 transition hover:bg-white/10 hover:text-sky-300"
+                  >
+                    {item.label}
+                  </a>
+                ))}
+
+                <a
+                  href="https://wa.me/520000000000"
+                  onClick={() => setMenuOpen(false)}
+                  className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-orange-400 px-4 py-3 text-sm font-semibold text-[#07111f] transition hover:scale-[1.01]"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  Contactar por WhatsApp
+                </a>
+              </nav>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </header>
 
       <section className="relative mx-auto flex min-h-[92vh] max-w-7xl items-center px-6 py-20 lg:px-8">
@@ -71,19 +116,19 @@ export default function Hero() {
 
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
               <a
-                href="#contacto"
-                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-orange-400 px-6 py-3.5 font-semibold text-[#07111f] transition hover:scale-[1.02]"
-              >
-                Solicitar cotización
-                <ArrowRight className="h-4 w-4" />
-              </a>
-
-              <a
                 href="https://wa.me/520000000000"
-                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-6 py-3.5 font-medium text-white transition hover:bg-white/10"
+                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-orange-400 px-6 py-3.5 font-semibold text-[#07111f] transition hover:scale-[1.02]"
               >
                 <MessageCircle className="h-4 w-4" />
                 Contactar por WhatsApp
+              </a>
+
+              <a
+                href="#servicios"
+                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-6 py-3.5 font-medium text-white transition hover:bg-white/10"
+              >
+                Conocer servicios
+                <ArrowRight className="h-4 w-4" />
               </a>
             </div>
 
